@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiquidClouds — Hospitality Meeting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --brand-darkpurple: #0D0217;
+      --brand-blue: #313D73;
+      --brand-lightblue: #E4E6F2;
+      --brand-white: #FFFFFF;
+      --bg: #FBFAFC;
+      --card: #FFFFFF;
+      --text: #1A0F1F;
+      --text-light: #6B6477;
+      --border: #E6E2EC;
+      --accent: #313D73;
+      --green: #1F8B4C; --green-bg: #E8F5EC;
+      --amber: #B26F00; --amber-bg: #FDF1D6;
+      --red: #B91C1C; --red-bg: #FBE6E6;
+      --grey: #9CA3AF; --grey-bg: #F1EFF3;
+      --star-bg: #EEF1FA; --star-border: #C7CFE6;
+      --star-icon: #313D73; --star-text: #1F2A55;
+      --radius: 6px;
+      --shadow: 0 1px 3px rgba(13,2,23,0.06), 0 4px 16px rgba(13,2,23,0.04);
+    }
+    body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 0; -webkit-font-smoothing: antialiased; }
+    .topbar { background: var(--brand-darkpurple); padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--brand-blue); }
+    .topbar-brand { display: flex; align-items: baseline; gap: 14px; }
+    .topbar-brand .wordmark { font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-size: 26px; font-weight: 500; color: var(--brand-white); letter-spacing: 0.02em; line-height: 1; }
+    .topbar-brand .wordmark .accent { color: #B5BEE0; font-style: italic; font-weight: 400; }
+    .topbar-brand .subtitle { font-family: 'DM Sans', sans-serif; font-size: 11px; color: rgba(228,230,242,0.55); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 300; }
+    .topbar-actions { display: flex; gap: 10px; align-items: center; }
+    .btn-reset { background: transparent; border: 1px solid rgba(228,230,242,0.25); color: rgba(228,230,242,0.7); font-family: 'DM Sans', sans-serif; font-size: 12px; padding: 7px 16px; border-radius: 4px; cursor: pointer; letter-spacing: 0.05em; transition: all 0.15s; }
+    .btn-reset:hover { border-color: rgba(228,230,242,0.5); color: #fff; }
+    .btn-pdf { background: var(--brand-blue); border: none; color: var(--brand-white); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; padding: 8px 18px; border-radius: 4px; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; display: flex; align-items: center; gap: 6px; transition: all 0.15s; }
+    .btn-pdf:hover { background: #3F4E8E; }
+    .btn-pdf svg { width: 14px; height: 14px; }
+    .container { max-width: 860px; margin: 0 auto; padding: 36px 24px 64px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 18px; overflow: hidden; }
+    .card-header { padding: 14px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; background: #F6F4F9; }
+    .card-header .section-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: var(--accent); border-radius: 4px; flex-shrink: 0; }
+    .card-header .section-icon svg { width: 13px; height: 13px; stroke: #fff; fill: none; }
+    .card-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 500; letter-spacing: 0.04em; color: var(--brand-darkpurple); }
+    .card-body { padding: 22px; }
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .meta-field { display: flex; flex-direction: column; gap: 5px; }
+    .meta-label { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); }
+    .meta-input { font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 9px 12px; outline: none; background: var(--bg); transition: border 0.15s; width: 100%; }
+    .meta-input:focus { border-color: var(--brand-blue); background: #fff; }
+    .participants-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    .participant-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--bg); transition: border-color 0.15s; }
+    .participant-card:focus-within { border-color: var(--brand-blue); }
+    .participant-name { font-size: 13px; font-weight: 400; outline: none; min-width: 60px; flex: 1; color: var(--text); }
+    .participant-name:empty::before { content: attr(data-placeholder); color: var(--text-light); font-style: italic; pointer-events: none; }
+    .status-btn { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500; padding: 3px 10px; border-radius: 20px; border: none; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.15s; white-space: nowrap; flex-shrink: 0; }
+    .status-btn.unset { background: var(--grey-bg); color: var(--grey); }
+    .status-btn.present { background: var(--green-bg); color: var(--green); }
+    .status-btn.late { background: var(--amber-bg); color: var(--amber); }
+    .status-btn.absent { background: var(--red-bg); color: var(--red); }
+    .agenda-list { display: flex; flex-direction: column; gap: 0; }
+    .agenda-item { border-bottom: 1px solid var(--border); padding: 14px 0; }
+    .agenda-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .agenda-item:first-child { padding-top: 0; }
+    .agenda-row { display: flex; align-items: flex-start; gap: 16px; }
+    .agenda-num { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; color: var(--brand-blue); min-width: 32px; flex-shrink: 0; line-height: 1; font-style: italic; }
+    .agenda-content { flex: 1; }
+    .agenda-title { font-size: 14px; font-weight: 400; outline: none; min-height: 22px; color: var(--text); line-height: 1.4; }
+    .agenda-title:empty::before { content: attr(data-placeholder); color: #BDB7C7; }
+    .agenda-notes { font-size: 13px; color: #4A4252; outline: none; min-height: 20px; margin-top: 6px; line-height: 1.6; padding: 8px 10px; background: var(--bg); border-radius: 4px; border: 1px solid transparent; transition: border-color 0.15s; }
+    .agenda-notes:focus { border-color: var(--border); background: #fff; }
+    .agenda-notes:empty::before { content: attr(data-placeholder); color: #BDB7C7; font-style: italic; }
+    .btn-add-item { display: flex; align-items: center; gap: 6px; margin-top: 16px; font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--text-light); background: none; border: 1px dashed var(--border); border-radius: 4px; padding: 10px 14px; cursor: pointer; width: 100%; justify-content: center; transition: all 0.15s; font-weight: 400; letter-spacing: 0.06em; }
+    .btn-add-item:hover { border-color: var(--brand-blue); color: var(--brand-blue); }
+    .checklist { display: flex; flex-direction: column; gap: 10px; }
+    .checklist-item { display: flex; align-items: flex-start; gap: 10px; }
+    .check-box { width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 3px; flex-shrink: 0; cursor: pointer; margin-top: 2px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; background: #fff; }
+    .check-box.checked { background: var(--brand-blue); border-color: var(--brand-blue); }
+    .check-box.checked::after { content: ''; width: 10px; height: 6px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translateY(-1px); display: block; }
+    .checklist-text { font-size: 14px; outline: none; flex: 1; line-height: 1.5; min-height: 22px; color: var(--text); }
+    .checklist-text:empty::before { content: attr(data-placeholder); color: #BDB7C7; }
+    .checklist-item.checked .checklist-text { color: var(--text-light); text-decoration: line-through; }
+    .todo-header-row { display: grid; grid-template-columns: 28px 1fr 140px 120px 36px; gap: 10px; padding: 0 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+    .todo-col-label { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); }
+    .todo-row { display: grid; grid-template-columns: 28px 1fr 140px 120px 36px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #F4F1F7; }
+    .todo-row:last-child { border-bottom: none; }
+    .todo-row.done .todo-text, .todo-row.done .todo-person, .todo-row.done .todo-date { color: var(--text-light); text-decoration: line-through; }
+    .todo-text, .todo-person, .todo-date { font-size: 13px; outline: none; color: var(--text); min-height: 20px; line-height: 1.4; }
+    .todo-text:empty::before { content: attr(data-placeholder); color: #BDB7C7; }
+    .todo-person:empty::before { content: attr(data-placeholder); color: #BDB7C7; }
+    .todo-date:empty::before { content: attr(data-placeholder); color: #BDB7C7; }
+    .todo-del { background: none; border: none; cursor: pointer; color: #DDD; font-size: 16px; line-height: 1; padding: 2px 4px; border-radius: 4px; transition: color 0.15s; justify-self: center; }
+    .todo-del:hover { color: var(--red); }
+    .star-list { display: flex; flex-direction: column; gap: 8px; }
+    .star-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; background: var(--star-bg); border: 1px solid var(--star-border); border-left: 3px solid var(--brand-blue); border-radius: 4px; }
+    .star-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; color: var(--star-icon); }
+    .star-text { font-size: 13px; font-weight: 400; outline: none; flex: 1; line-height: 1.55; min-height: 20px; color: var(--star-text); font-family: 'DM Sans', sans-serif; }
+    .star-text:empty::before { content: attr(data-placeholder); color: #8A93B5; font-weight: 400; font-style: italic; }
+    .star-del { background: none; border: none; cursor: pointer; color: #BDB7C7; font-size: 16px; line-height: 1; padding: 2px 4px; border-radius: 4px; transition: color 0.15s; }
+    .star-del:hover { color: var(--red); }
+    .event-list { display: flex; flex-direction: column; gap: 0; }
+    .event-item { border-bottom: 1px solid var(--border); padding: 16px 0; position: relative; }
+    .event-item:first-child { padding-top: 0; }
+    .event-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .event-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .event-num { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; color: var(--brand-blue); line-height: 1; font-style: italic; }
+    .event-del { background: none; border: none; cursor: pointer; color: #BDB7C7; font-size: 18px; line-height: 1; padding: 2px 8px; border-radius: 4px; transition: color 0.15s; }
+    .event-del:hover { color: var(--red); }
+    .event-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .next-meeting-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .btn-add-participant { display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px dashed var(--border); border-radius: var(--radius); background: none; color: var(--text-light); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 400; padding: 12px; cursor: pointer; transition: all 0.15s; min-height: 56px; letter-spacing: 0.06em; }
+    .btn-add-participant:hover { border-color: var(--brand-blue); color: var(--brand-blue); }
+    .doc-footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); font-family: 'Cormorant Garamond', serif; font-size: 13px; font-style: italic; color: var(--brand-blue); text-align: center; letter-spacing: 0.04em; }
+    .doc-footer .meta { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 9px; color: var(--text-light); display: block; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.18em; }
+    @media print {
+      .topbar { display: none !important; }
+      .btn-add-item, .btn-add-participant, .todo-del, .star-del, .btn-add-checklist, .btn-add-todo, .btn-add-star { display: none !important; }
+      body { background: white; padding: 0; font-family: 'DM Sans', Arial, sans-serif; }
+      .container { padding: 20px; max-width: 100%; }
+      .container::before { content: 'LiquidClouds — Hospitality Meeting'; display: block; font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-size: 20px; color: #0D0217; font-weight: 500; border-bottom: 1px solid #313D73; padding-bottom: 10px; margin-bottom: 24px; letter-spacing: 0.02em; }
+      .card { box-shadow: none; border: 1px solid #DDD; break-inside: avoid; }
+      .card-header { background: #F6F4F9 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .card-header .section-icon { background: #313D73 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .card-body { padding: 18px; }
+      [contenteditable] { outline: none !important; }
+      .status-btn { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .star-row { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .check-box.checked { print-color-adjust: exact; -webkit-print-color-adjust: exact; background: #313D73 !important; }
+      .agenda-num { color: #313D73 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+    [contenteditable]:focus { outline: none; }
+    input { font-family: 'DM Sans', sans-serif; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <span class="wordmark">Liquid<span class="accent">Clouds</span></span>
+    <span class="subtitle">Hospitality Meeting</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn-reset" onclick="resetDocument()">↺ Zurücksetzen</button>
+    <button class="btn-pdf" onclick="window.print()">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.056 48.056 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/></svg>
+      PDF / Drucken
+    </button>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <div class="card-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <h2>Meeting-Details</h2>
+    </div>
+    <div class="card-body">
+      <div class="meta-grid">
+        <div class="meta-field"><label class="meta-label">Datum</label><input class="meta-input" type="text" id="meta-datum" placeholder="TT.MM.JJJJ"></div>
+        <div class="meta-field"><label class="meta-label">Uhrzeit</label><input class="meta-input" type="text" id="meta-uhrzeit" placeholder="14:00 Uhr"></div>
+        <div class="meta-field"><label class="meta-label">Ort / Format</label><input class="meta-input" type="text" id="meta-ort" placeholder="Office / Zoom / Location"></div>
+        <div class="meta-field"><label class="meta-label">Protokollführer</label><input class="meta-input" type="text" id="meta-proto" placeholder="Name"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg></div>
+      <h2>Hospitality-Team</h2>
+    </div>
+    <div class="card-body">
+      <div class="participants-grid" id="participants-grid"></div>
+      <button class="btn-add-participant" onclick="addParticipant()" style="margin-top:10px; width:100%;">+ Teammitglied hinzufügen</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-5.5A1.5 1.5 0 0110.5 10h7a1.5 1.5 0 011.5 1.5V17M5 21h14M5 21V8a2 2 0 012-2h10a2 2 0 012 2v13"/></svg></div>
+      <h2>Neue Aufträge / Events</h2>
+    </div>
+    <div class="card-body">
+      <div class="event-list" id="event-list"></div>
+      <button class="btn-add-item btn-add-event" onclick="addEvent()">+ Neuer Auftrag / Event hinzufügen</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></div>
+      <h2>Tagesordnung</h2>
+    </div>
+    <div class="card-body">
+      <div class="agenda-list" id="agenda-list"></div>
+      <button class="btn-add-item btn-add-agenda" onclick="addAgendaItem()">+ Punkt hinzufügen</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+      <h2>Operative Entscheidungen</h2>
+    </div>
+    <div class="card-body">
+      <div class="checklist" id="decisions-list"></div>
+      <button class="btn-add-item btn-add-checklist" onclick="addDecision()">+ Entscheidung hinzufügen</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg></div>
+      <h2>Aufgaben &amp; Disposition</h2>
+    </div>
+    <div class="card-body">
+      <div class="todo-header-row">
+        <span></span><span class="todo-col-label">Aufgabe</span><span class="todo-col-label">Zuständig</span><span class="todo-col-label">Deadline</span><span></span>
+      </div>
+      <div id="todos-list"></div>
+      <button class="btn-add-item btn-add-todo" onclick="addTodo()" style="margin-top:10px;">+ Aufgabe hinzufügen</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="#fff"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg></div>
+      <h2>Service-Hinweise / Nicht vergessen</h2>
+    </div>
+    <div class="card-body">
+      <div class="star-list" id="stars-list"></div>
+      <button class="btn-add-item btn-add-star" onclick="addStar()">+ Service-Hinweis hinzufügen</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg></div>
+      <h2>Nächstes Meeting</h2>
+    </div>
+    <div class="card-body">
+      <div class="next-meeting-grid">
+        <div class="meta-field"><label class="meta-label">Datum</label><input class="meta-input" type="text" id="next-datum" placeholder="TT.MM.JJJJ"></div>
+        <div class="meta-field"><label class="meta-label">Uhrzeit</label><input class="meta-input" type="text" id="next-uhrzeit" placeholder="14:00 Uhr"></div>
+        <div class="meta-field"><label class="meta-label">Ort / Format</label><input class="meta-input" type="text" id="next-ort" placeholder="Office / Zoom / Location"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-footer">
+    Crafted for those who mix with passion.
+    <span class="meta">LiquidClouds · Vertraulich</span>
+  </div>
+
+</div>
+
+<script>
+const STATUS_CYCLE = ['unset', 'present', 'late', 'absent'];
+const STATUS_LABELS = { unset: '–', present: 'Anwesend', late: 'Verspätet', absent: 'Fehlend' };
+const STATUS_CLASSES = { unset: 'unset', present: 'present', late: 'late', absent: 'absent' };
+
+let participants = [
+  { name: 'Cem Satiroglu', status: 'unset' },
+  { name: '', status: 'unset' }, { name: '', status: 'unset' },
+  { name: '', status: 'unset' }, { name: '', status: 'unset' },
+  { name: '', status: 'unset' },
+];
+let agendaItems = [{ title: '', notes: '' }, { title: '', notes: '' }, { title: '', notes: '' }];
+let decisions = [{ text: '', checked: false }];
+let todos = [{ text: '', person: '', date: '', done: false }];
+let stars = [{ text: '' }];
+let events = [{ name: '', date: '', client: '', location: '', staff: '', lead: '' }];
+
+function renderParticipants() {
+  const grid = document.getElementById('participants-grid');
+  grid.innerHTML = '';
+  participants.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'participant-card';
+    card.innerHTML = `<div class="participant-name" contenteditable="true" data-placeholder="Name…" data-index="${i}" onblur="participants[${i}].name=this.innerText.trim()">${escHtml(p.name)}</div><button class="status-btn ${STATUS_CLASSES[p.status]}" data-index="${i}" onclick="cycleStatus(${i})">${STATUS_LABELS[p.status]}</button>`;
+    grid.appendChild(card);
+  });
+}
+function cycleStatus(i) { const idx = STATUS_CYCLE.indexOf(participants[i].status); participants[i].status = STATUS_CYCLE[(idx + 1) % STATUS_CYCLE.length]; renderParticipants(); }
+function addParticipant() { participants.push({ name: '', status: 'unset' }); renderParticipants(); }
+
+function renderAgenda() {
+  const list = document.getElementById('agenda-list');
+  list.innerHTML = '';
+  agendaItems.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'agenda-item';
+    div.innerHTML = `<div class="agenda-row"><div class="agenda-num">${i + 1}.</div><div class="agenda-content"><div class="agenda-title" contenteditable="true" data-placeholder="Agendapunkt eingeben…" onblur="agendaItems[${i}].title=this.innerText.trim()">${escHtml(item.title)}</div><div class="agenda-notes" contenteditable="true" data-placeholder="Notizen, Ergebnisse, Diskussion…" onblur="agendaItems[${i}].notes=this.innerText.trim()">${escHtml(item.notes)}</div></div></div>`;
+    list.appendChild(div);
+  });
+}
+function addAgendaItem() { agendaItems.push({ title: '', notes: '' }); renderAgenda(); const items = document.querySelectorAll('.agenda-title'); if (items.length) items[items.length - 1].focus(); }
+
+function renderDecisions() {
+  const list = document.getElementById('decisions-list');
+  list.innerHTML = '';
+  decisions.forEach((d, i) => {
+    const div = document.createElement('div');
+    div.className = 'checklist-item' + (d.checked ? ' checked' : '');
+    div.innerHTML = `<div class="check-box ${d.checked ? 'checked' : ''}" onclick="toggleDecision(${i})"></div><div class="checklist-text" contenteditable="true" data-placeholder="Operative Entscheidung eingeben…" onblur="decisions[${i}].text=this.innerText.trim()">${escHtml(d.text)}</div>`;
+    list.appendChild(div);
+  });
+}
+function toggleDecision(i) { decisions[i].checked = !decisions[i].checked; renderDecisions(); }
+function addDecision() { decisions.push({ text: '', checked: false }); renderDecisions(); const items = document.querySelectorAll('.checklist-text'); if (items.length) items[items.length - 1].focus(); }
+
+function renderTodos() {
+  const list = document.getElementById('todos-list');
+  list.innerHTML = '';
+  todos.forEach((t, i) => {
+    const div = document.createElement('div');
+    div.className = 'todo-row' + (t.done ? ' done' : '');
+    div.innerHTML = `<div class="check-box ${t.done ? 'checked' : ''}" onclick="toggleTodo(${i})"></div><div class="todo-text" contenteditable="true" data-placeholder="Aufgabe…" onblur="todos[${i}].text=this.innerText.trim()">${escHtml(t.text)}</div><div class="todo-person" contenteditable="true" data-placeholder="Zuständig…" onblur="todos[${i}].person=this.innerText.trim()">${escHtml(t.person)}</div><div class="todo-date" contenteditable="true" data-placeholder="TT.MM.JJ" onblur="todos[${i}].date=this.innerText.trim()">${escHtml(t.date)}</div><button class="todo-del" onclick="deleteTodo(${i})" title="Löschen">×</button>`;
+    list.appendChild(div);
+  });
+}
+function toggleTodo(i) { todos[i].done = !todos[i].done; renderTodos(); }
+function addTodo() { todos.push({ text: '', person: '', date: '', done: false }); renderTodos(); const items = document.querySelectorAll('.todo-text'); if (items.length) items[items.length - 1].focus(); }
+function deleteTodo(i) { todos.splice(i, 1); if (todos.length === 0) todos.push({ text: '', person: '', date: '', done: false }); renderTodos(); }
+
+function renderStars() {
+  const list = document.getElementById('stars-list');
+  list.innerHTML = '';
+  stars.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'star-row';
+    div.innerHTML = `<span class="star-icon">◆</span><div class="star-text" contenteditable="true" data-placeholder="Service-Hinweis, Allergie, VIP, Setup-Detail…" onblur="stars[${i}].text=this.innerText.trim()">${escHtml(s.text)}</div><button class="star-del" onclick="deleteStar(${i})" title="Löschen">×</button>`;
+    list.appendChild(div);
+  });
+}
+function addStar() { stars.push({ text: '' }); renderStars(); const items = document.querySelectorAll('.star-text'); if (items.length) items[items.length - 1].focus(); }
+function deleteStar(i) { stars.splice(i, 1); if (stars.length === 0) stars.push({ text: '' }); renderStars(); }
+
+function renderEvents() {
+  const list = document.getElementById('event-list');
+  list.innerHTML = '';
+  events.forEach((e, i) => {
+    const div = document.createElement('div');
+    div.className = 'event-item';
+    div.innerHTML = `<div class="event-header"><div class="event-num">${String(i + 1).padStart(2,'0')}</div><button class="event-del" onclick="deleteEvent(${i})" title="Löschen">×</button></div><div class="event-grid"><div class="meta-field"><label class="meta-label">Event / Auftrag</label><input class="meta-input" type="text" value="${escAttr(e.name)}" placeholder="Bezeichnung" onblur="events[${i}].name=this.value.trim()"></div><div class="meta-field"><label class="meta-label">Event-Datum</label><input class="meta-input" type="text" value="${escAttr(e.date)}" placeholder="TT.MM.JJJJ" onblur="events[${i}].date=this.value.trim()"></div><div class="meta-field"><label class="meta-label">Kunde</label><input class="meta-input" type="text" value="${escAttr(e.client)}" placeholder="Auftraggeber" onblur="events[${i}].client=this.value.trim()"></div><div class="meta-field"><label class="meta-label">Location</label><input class="meta-input" type="text" value="${escAttr(e.location)}" placeholder="Veranstaltungsort" onblur="events[${i}].location=this.value.trim()"></div><div class="meta-field"><label class="meta-label">Fachpersonal (Anzahl/Rolle)</label><input class="meta-input" type="text" value="${escAttr(e.staff)}" placeholder="z. B. 4× Barpersonal, 2× Service" onblur="events[${i}].staff=this.value.trim()"></div><div class="meta-field"><label class="meta-label">Service-Crew-Lead</label><input class="meta-input" type="text" value="${escAttr(e.lead)}" placeholder="Name Projektleiter:in" onblur="events[${i}].lead=this.value.trim()"></div></div>`;
+    list.appendChild(div);
+  });
+}
+function addEvent() {
+  events.push({ name: '', date: '', client: '', location: '', staff: '', lead: '' });
+  renderEvents();
+  const inputs = document.querySelectorAll('.event-item:last-child input');
+  if (inputs.length) inputs[0].focus();
+}
+function deleteEvent(i) {
+  events.splice(i, 1);
+  if (events.length === 0) events.push({ name: '', date: '', client: '', location: '', staff: '', lead: '' });
+  renderEvents();
+}
+function escAttr(s) { if (!s) return ''; return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function resetDocument() {
+  if (!confirm('Alle Inhalte zurücksetzen? Diese Aktion kann nicht rückgängig gemacht werden.')) return;
+  ['meta-datum','meta-uhrzeit','meta-ort','meta-proto','next-datum','next-uhrzeit','next-ort'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  participants = [
+    { name: 'Cem Satiroglu', status: 'unset' },
+    { name: '', status: 'unset' }, { name: '', status: 'unset' },
+    { name: '', status: 'unset' }, { name: '', status: 'unset' },
+    { name: '', status: 'unset' },
+  ];
+  agendaItems = [{ title: '', notes: '' }, { title: '', notes: '' }, { title: '', notes: '' }];
+  decisions = [{ text: '', checked: false }];
+  todos = [{ text: '', person: '', date: '', done: false }];
+  stars = [{ text: '' }];
+  events = [{ name: '', date: '', client: '', location: '', staff: '', lead: '' }];
+  setAutoDate();
+  renderAll();
+}
+
+function escHtml(s) { if (!s) return ''; return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function renderAll() { renderParticipants(); renderAgenda(); renderDecisions(); renderTodos(); renderStars(); renderEvents(); }
+function setAutoDate() {
+  const today = new Date();
+  const dd = String(today.getDate()).padStart(2,'0');
+  const mm = String(today.getMonth()+1).padStart(2,'0');
+  const yyyy = today.getFullYear();
+  document.getElementById('meta-datum').value = `${dd}.${mm}.${yyyy}`;
+}
+
+renderAll();
+setAutoDate();
+</script>
+
+<!-- v1.0 — 18.05.2026: LiquidClouds Meeting-App initial — Brand aus Vault -->
+</body>
+</html>

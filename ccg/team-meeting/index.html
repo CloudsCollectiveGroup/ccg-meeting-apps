@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudsCollectiveGroup — Board Meeting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --brand-blue: #1c3e73;
+      --brand-azure: #2490ca;
+      --brand-lightazure: #bbd3e4;
+      --brand-grey: #737373;
+      --brand-white: #fefefe;
+      --cs-color: #0c1b31;
+      --cs-accent: #ffcc00;
+      --lc-color: #313D73;
+      --bg: #FAFBFD;
+      --card: #FFFFFF;
+      --text: #1A2438;
+      --text-light: #737373;
+      --border: #E4E8EF;
+      --accent: #1c3e73;
+      --green: #1F8B4C; --green-bg: #E8F5EC;
+      --amber: #B26F00; --amber-bg: #FDF1D6;
+      --red: #B91C1C; --red-bg: #FBE6E6;
+      --grey: #9CA3AF; --grey-bg: #F2F4F8;
+      --note-bg: #EEF6FB; --note-border: #BBD3E4;
+      --note-icon: #2490ca; --note-text: #1c3e73;
+      --radius: 4px;
+      --shadow: 0 1px 3px rgba(28,62,115,0.06), 0 4px 16px rgba(28,62,115,0.04);
+    }
+    body { font-family: 'Montserrat', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 0; -webkit-font-smoothing: antialiased; font-weight: 400; }
+    .topbar { background: var(--brand-blue); padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--brand-azure); }
+    .topbar-brand { display: flex; align-items: baseline; gap: 14px; }
+    .topbar-brand .wordmark { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 700; color: var(--brand-white); letter-spacing: 0.02em; line-height: 1; }
+    .topbar-brand .wordmark .group { font-weight: 400; color: var(--brand-lightazure); letter-spacing: 0.18em; font-size: 13px; margin-left: 4px; }
+    .topbar-brand .subtitle { font-family: 'Montserrat', sans-serif; font-size: 11px; color: rgba(254,254,254,0.55); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 400; }
+    .topbar-actions { display: flex; gap: 10px; align-items: center; }
+    .btn-reset { background: transparent; border: 1px solid rgba(254,254,254,0.25); color: rgba(254,254,254,0.7); font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 400; padding: 7px 16px; border-radius: 4px; cursor: pointer; letter-spacing: 0.05em; transition: all 0.15s; }
+    .btn-reset:hover { border-color: rgba(254,254,254,0.5); color: #fff; }
+    .btn-pdf { background: var(--brand-azure); border: none; color: var(--brand-white); font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; padding: 8px 18px; border-radius: 4px; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; display: flex; align-items: center; gap: 6px; transition: all 0.15s; }
+    .btn-pdf:hover { background: #1F7DB0; }
+    .btn-pdf svg { width: 14px; height: 14px; }
+    .container { max-width: 900px; margin: 0 auto; padding: 36px 24px 64px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 18px; overflow: hidden; }
+    .card-header { padding: 14px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; background: #F4F7FB; }
+    .card-header .section-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: var(--accent); border-radius: 3px; flex-shrink: 0; }
+    .card-header .section-icon svg { width: 13px; height: 13px; stroke: #fff; fill: none; }
+    .card-header h2 { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); }
+    .card-body { padding: 22px; }
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .meta-field { display: flex; flex-direction: column; gap: 5px; }
+    .meta-label { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); }
+    .meta-input { font-family: 'Montserrat', sans-serif; font-size: 14px; color: var(--text); border: 1px solid var(--border); border-radius: 3px; padding: 9px 12px; outline: none; background: var(--bg); transition: border 0.15s; width: 100%; }
+    .meta-input:focus { border-color: var(--brand-azure); background: #fff; }
+    .participants-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    .participant-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--bg); transition: border-color 0.15s; }
+    .participant-card:focus-within { border-color: var(--brand-azure); }
+    .participant-name { font-size: 13px; font-weight: 500; outline: none; min-width: 60px; flex: 1; color: var(--text); }
+    .participant-name:empty::before { content: attr(data-placeholder); color: var(--text-light); font-style: italic; pointer-events: none; }
+    .status-btn { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 20px; border: none; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.15s; white-space: nowrap; flex-shrink: 0; }
+    .status-btn.unset { background: var(--grey-bg); color: var(--grey); }
+    .status-btn.present { background: var(--green-bg); color: var(--green); }
+    .status-btn.late { background: var(--amber-bg); color: var(--amber); }
+    .status-btn.absent { background: var(--red-bg); color: var(--red); }
+    .agenda-list { display: flex; flex-direction: column; gap: 0; }
+    .agenda-item { border-bottom: 1px solid var(--border); padding: 14px 0; }
+    .agenda-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .agenda-item:first-child { padding-top: 0; }
+    .agenda-row { display: flex; align-items: flex-start; gap: 14px; }
+    .agenda-num { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; color: var(--brand-azure); min-width: 28px; padding-top: 1px; flex-shrink: 0; letter-spacing: 0.02em; }
+    .agenda-content { flex: 1; }
+    .agenda-title { font-size: 14px; font-weight: 500; outline: none; min-height: 22px; color: var(--text); line-height: 1.4; }
+    .agenda-title:empty::before { content: attr(data-placeholder); color: #B8BFCC; }
+    .agenda-notes { font-size: 13px; font-weight: 400; color: #4A5160; outline: none; min-height: 20px; margin-top: 6px; line-height: 1.6; padding: 8px 10px; background: var(--bg); border-radius: 3px; border: 1px solid transparent; transition: border-color 0.15s; }
+    .agenda-notes:focus { border-color: var(--border); background: #fff; }
+    .agenda-notes:empty::before { content: attr(data-placeholder); color: #B8BFCC; font-style: italic; }
+    .btn-add-item { display: flex; align-items: center; gap: 6px; margin-top: 16px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 500; color: var(--text-light); background: none; border: 1px dashed var(--border); border-radius: 3px; padding: 10px 14px; cursor: pointer; width: 100%; justify-content: center; transition: all 0.15s; letter-spacing: 0.06em; }
+    .btn-add-item:hover { border-color: var(--brand-azure); color: var(--brand-blue); }
+    .beschluss-list { display: flex; flex-direction: column; gap: 0; }
+    .beschluss-item { border-bottom: 1px solid var(--border); padding: 16px 0; }
+    .beschluss-item:first-child { padding-top: 0; }
+    .beschluss-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .beschluss-row { display: flex; align-items: flex-start; gap: 14px; }
+    .beschluss-num { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: var(--brand-blue); min-width: 70px; flex-shrink: 0; letter-spacing: 0.04em; background: #EEF3F8; border-radius: 3px; padding: 5px 8px; text-align: center; }
+    .beschluss-content { flex: 1; }
+    .beschluss-text { font-size: 14px; font-weight: 500; outline: none; min-height: 22px; color: var(--text); line-height: 1.45; }
+    .beschluss-text:empty::before { content: attr(data-placeholder); color: #B8BFCC; }
+    .beschluss-meta { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .beschluss-pills { display: flex; gap: 6px; align-items: center; }
+    .pill-label { font-size: 9px; font-weight: 600; color: var(--text-light); letter-spacing: 0.14em; text-transform: uppercase; margin-right: 4px; }
+    .pill { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 12px; cursor: pointer; border: 1px solid var(--border); background: #fff; color: var(--text-light); letter-spacing: 0.04em; transition: all 0.15s; }
+    .pill.active.pill-cs { background: var(--cs-accent); color: var(--cs-color); border-color: var(--cs-accent); }
+    .pill.active.pill-lc { background: var(--lc-color); color: #fff; border-color: var(--lc-color); }
+    .pill.active.pill-ccg { background: var(--brand-blue); color: #fff; border-color: var(--brand-blue); }
+    .beschluss-del { background: none; border: none; cursor: pointer; color: #C0C5D0; font-size: 16px; line-height: 1; padding: 2px 8px; border-radius: 4px; transition: color 0.15s; margin-left: auto; }
+    .beschluss-del:hover { color: var(--red); }
+    .todo-header-row { display: grid; grid-template-columns: 28px 1fr 140px 120px 36px; gap: 10px; padding: 0 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+    .todo-col-label { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); }
+    .todo-row { display: grid; grid-template-columns: 28px 1fr 140px 120px 36px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #F4F6FA; }
+    .todo-row:last-child { border-bottom: none; }
+    .todo-row.done .todo-text, .todo-row.done .todo-person, .todo-row.done .todo-date { color: var(--text-light); text-decoration: line-through; }
+    .check-box { width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 2px; flex-shrink: 0; cursor: pointer; margin-top: 2px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; background: #fff; }
+    .check-box.checked { background: var(--brand-azure); border-color: var(--brand-azure); }
+    .check-box.checked::after { content: ''; width: 10px; height: 6px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translateY(-1px); display: block; }
+    .todo-text, .todo-person, .todo-date { font-size: 13px; outline: none; color: var(--text); min-height: 20px; line-height: 1.4; }
+    .todo-text:empty::before { content: attr(data-placeholder); color: #B8BFCC; }
+    .todo-person:empty::before { content: attr(data-placeholder); color: #B8BFCC; }
+    .todo-date:empty::before { content: attr(data-placeholder); color: #B8BFCC; }
+    .todo-del { background: none; border: none; cursor: pointer; color: #DDD; font-size: 16px; line-height: 1; padding: 2px 4px; border-radius: 4px; transition: color 0.15s; justify-self: center; }
+    .todo-del:hover { color: var(--red); }
+    .note-list { display: flex; flex-direction: column; gap: 8px; }
+    .note-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; background: var(--note-bg); border: 1px solid var(--note-border); border-left: 3px solid var(--brand-azure); border-radius: 3px; }
+    .note-icon { font-size: 13px; flex-shrink: 0; margin-top: 2px; color: var(--note-icon); font-weight: 700; }
+    .note-text { font-size: 13px; font-weight: 400; outline: none; flex: 1; line-height: 1.55; min-height: 20px; color: var(--note-text); font-family: 'Montserrat', sans-serif; }
+    .note-text:empty::before { content: attr(data-placeholder); color: #8BA4BD; font-style: italic; }
+    .note-del { background: none; border: none; cursor: pointer; color: #B8C5D2; font-size: 16px; line-height: 1; padding: 2px 4px; border-radius: 4px; transition: color 0.15s; }
+    .note-del:hover { color: var(--red); }
+    .next-meeting-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .btn-add-participant { display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px dashed var(--border); border-radius: var(--radius); background: none; color: var(--text-light); font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 500; padding: 12px; cursor: pointer; transition: all 0.15s; min-height: 56px; letter-spacing: 0.06em; }
+    .btn-add-participant:hover { border-color: var(--brand-azure); color: var(--brand-blue); }
+    .doc-footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 500; color: var(--text-light); text-align: center; letter-spacing: 0.18em; text-transform: uppercase; }
+    .doc-footer .accent { color: var(--brand-blue); font-weight: 600; }
+    @media print {
+      .topbar { display: none !important; }
+      .btn-add-item, .btn-add-participant, .todo-del, .note-del, .beschluss-del, .btn-add-checklist, .btn-add-todo, .btn-add-note, .btn-add-beschluss { display: none !important; }
+      body { background: white; padding: 0; font-family: 'Montserrat', Arial, sans-serif; }
+      .container { padding: 20px; max-width: 100%; }
+      .container::before { content: 'CloudsCollectiveGroup — Board Meeting Protokoll'; display: block; font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: #1c3e73; border-bottom: 2px solid #2490ca; padding-bottom: 10px; margin-bottom: 24px; letter-spacing: 0.04em; }
+      .card { box-shadow: none; border: 1px solid #DDD; break-inside: avoid; }
+      .card-header { background: #F4F7FB !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .card-header .section-icon { background: #1c3e73 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .card-body { padding: 18px; }
+      [contenteditable] { outline: none !important; }
+      .status-btn, .pill, .note-row { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .check-box.checked { print-color-adjust: exact; -webkit-print-color-adjust: exact; background: #2490ca !important; }
+      .agenda-num { color: #2490ca !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .beschluss-num { background: #EEF3F8 !important; color: #1c3e73 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+    [contenteditable]:focus { outline: none; }
+    input { font-family: 'Montserrat', sans-serif; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <span class="wordmark">CloudsCollective<span class="group">GROUP</span></span>
+    <span class="subtitle">Holding Board · Meeting Protokoll</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn-reset" onclick="resetDocument()">↺ Zurücksetzen</button>
+    <button class="btn-pdf" onclick="window.print()">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.056 48.056 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/></svg>
+      PDF / Drucken
+    </button>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <div class="card-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <h2>Meeting-Details</h2>
+    </div>
+    <div class="card-body">
+      <div class="meta-grid">
+        <div class="meta-field"><label class="meta-label">Datum</label><input class="meta-input" type="text" id="meta-datum" placeholder="TT.MM.JJJJ"></div>
+        <div class="meta-field"><label class="meta-label">Uhrzeit</label><input class="meta-input" type="text" id="meta-uhrzeit" placeholder="14:00 Uhr"></div>
+        <div class="meta-field"><label class="meta-label">Ort / Format</label><input class="meta-input" type="text" id="meta-ort" placeholder="Holding Office / Zoom"></div>
+        <div class="meta-field"><label class="meta-label">Protokollführer</label><input class="meta-input" type="text" id="meta-proto" placeholder="Name"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg></div>
+      <h2>Board-Mitglieder</h2>
+    </div>
+    <div class="card-body">
+      <div class="participants-grid" id="participants-grid"></div>
+      <button class="btn-add-participant" onclick="addParticipant()" style="margin-top:10px; width:100%;">+ Board-Mitglied hinzufügen</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></div>
+      <h2>Tagesordnung</h2>
+    </div>
+    <div class="card-body">
+      <div class="agenda-list" id="agenda-list"></div>
+      <button class="btn-add-item btn-add-agenda" onclick="addAgendaItem()">+ Punkt hinzufügen</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+      <h2>Beschlüsse</h2>
+    </div>
+    <div class="card-body">
+      <div class="beschluss-list" id="beschluss-list"></div>
+      <button class="btn-add-item btn-add-beschluss" onclick="addBeschluss()">+ Beschluss hinzufügen</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg></div>
+      <h2>Maßnahmen &amp; Folgehandlungen</h2>
+    </div>
+    <div class="card-body">
+      <div class="todo-header-row">
+        <span></span><span class="todo-col-label">Maßnahme</span><span class="todo-col-label">Zuständig</span><span class="todo-col-label">Deadline</span><span></span>
+      </div>
+      <div id="todos-list"></div>
+      <button class="btn-add-item btn-add-todo" onclick="addTodo()" style="margin-top:10px;">+ Maßnahme hinzufügen</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" stroke-width="2" fill="none" stroke="#fff"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg></div>
+      <h2>Strategische Notizen</h2>
+    </div>
+    <div class="card-body">
+      <div class="note-list" id="notes-list"></div>
+      <button class="btn-add-item btn-add-note" onclick="addNote()">+ Strategische Notiz hinzufügen</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg></div>
+      <h2>Nächstes Meeting</h2>
+    </div>
+    <div class="card-body">
+      <div class="next-meeting-grid">
+        <div class="meta-field"><label class="meta-label">Datum</label><input class="meta-input" type="text" id="next-datum" placeholder="TT.MM.JJJJ"></div>
+        <div class="meta-field"><label class="meta-label">Uhrzeit</label><input class="meta-input" type="text" id="next-uhrzeit" placeholder="14:00 Uhr"></div>
+        <div class="meta-field"><label class="meta-label">Ort / Format</label><input class="meta-input" type="text" id="next-ort" placeholder="Holding Office / Zoom"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-footer">
+    <span class="accent">CloudsCollectiveGroup</span> · Vertraulich · Holding Board
+  </div>
+
+</div>
+
+<script>
+const STATUS_CYCLE = ['unset', 'present', 'late', 'absent'];
+const STATUS_LABELS = { unset: '–', present: 'Anwesend', late: 'Verspätet', absent: 'Fehlend' };
+const STATUS_CLASSES = { unset: 'unset', present: 'present', late: 'late', absent: 'absent' };
+const CURRENT_YEAR = new Date().getFullYear();
+
+let participants = [
+  { name: 'Cem Satiroglu', status: 'unset' },
+  { name: '', status: 'unset' }, { name: '', status: 'unset' },
+  { name: '', status: 'unset' }, { name: '', status: 'unset' },
+];
+let agendaItems = [{ title: '', notes: '' }, { title: '', notes: '' }, { title: '', notes: '' }];
+let beschluesse = [{ text: '', cs: false, lc: false, ccg: false }];
+let todos = [{ text: '', person: '', date: '', done: false }];
+let notes = [{ text: '' }];
+
+function escHtml(s) { if (!s) return ''; return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escAttr(s) { if (!s) return ''; return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function beschlussNum(i) { return `${CURRENT_YEAR}-${String(i + 1).padStart(2,'0')}`; }
+
+function renderParticipants() {
+  const grid = document.getElementById('participants-grid');
+  grid.innerHTML = '';
+  participants.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'participant-card';
+    card.innerHTML = `<div class="participant-name" contenteditable="true" data-placeholder="Name…" data-index="${i}" onblur="participants[${i}].name=this.innerText.trim()">${escHtml(p.name)}</div><button class="status-btn ${STATUS_CLASSES[p.status]}" data-index="${i}" onclick="cycleStatus(${i})">${STATUS_LABELS[p.status]}</button>`;
+    grid.appendChild(card);
+  });
+}
+function cycleStatus(i) { const idx = STATUS_CYCLE.indexOf(participants[i].status); participants[i].status = STATUS_CYCLE[(idx + 1) % STATUS_CYCLE.length]; renderParticipants(); }
+function addParticipant() { participants.push({ name: '', status: 'unset' }); renderParticipants(); }
+
+function renderAgenda() {
+  const list = document.getElementById('agenda-list');
+  list.innerHTML = '';
+  agendaItems.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'agenda-item';
+    div.innerHTML = `<div class="agenda-row"><div class="agenda-num">${String(i + 1).padStart(2,'0')}.</div><div class="agenda-content"><div class="agenda-title" contenteditable="true" data-placeholder="Agendapunkt eingeben…" onblur="agendaItems[${i}].title=this.innerText.trim()">${escHtml(item.title)}</div><div class="agenda-notes" contenteditable="true" data-placeholder="Notizen, Ergebnisse, Diskussion…" onblur="agendaItems[${i}].notes=this.innerText.trim()">${escHtml(item.notes)}</div></div></div>`;
+    list.appendChild(div);
+  });
+}
+function addAgendaItem() { agendaItems.push({ title: '', notes: '' }); renderAgenda(); const items = document.querySelectorAll('.agenda-title'); if (items.length) items[items.length - 1].focus(); }
+
+function renderBeschluesse() {
+  const list = document.getElementById('beschluss-list');
+  list.innerHTML = '';
+  beschluesse.forEach((b, i) => {
+    const div = document.createElement('div');
+    div.className = 'beschluss-item';
+    div.innerHTML = `<div class="beschluss-row"><div class="beschluss-num">${beschlussNum(i)}</div><div class="beschluss-content"><div class="beschluss-text" contenteditable="true" data-placeholder="Beschluss eingeben…" onblur="beschluesse[${i}].text=this.innerText.trim()">${escHtml(b.text)}</div><div class="beschluss-meta"><span class="pill-label">Auswirkung</span><div class="beschluss-pills"><button class="pill pill-cs ${b.cs ? 'active' : ''}" onclick="toggleImpact(${i}, 'cs')">CS</button><button class="pill pill-lc ${b.lc ? 'active' : ''}" onclick="toggleImpact(${i}, 'lc')">LC</button><button class="pill pill-ccg ${b.ccg ? 'active' : ''}" onclick="toggleImpact(${i}, 'ccg')">Holding</button></div><button class="beschluss-del" onclick="deleteBeschluss(${i})" title="Löschen">×</button></div></div></div>`;
+    list.appendChild(div);
+  });
+}
+function addBeschluss() { beschluesse.push({ text: '', cs: false, lc: false, ccg: false }); renderBeschluesse(); const items = document.querySelectorAll('.beschluss-text'); if (items.length) items[items.length - 1].focus(); }
+function toggleImpact(i, key) { beschluesse[i][key] = !beschluesse[i][key]; renderBeschluesse(); }
+function deleteBeschluss(i) { beschluesse.splice(i, 1); if (beschluesse.length === 0) beschluesse.push({ text: '', cs: false, lc: false, ccg: false }); renderBeschluesse(); }
+
+function renderTodos() {
+  const list = document.getElementById('todos-list');
+  list.innerHTML = '';
+  todos.forEach((t, i) => {
+    const div = document.createElement('div');
+    div.className = 'todo-row' + (t.done ? ' done' : '');
+    div.innerHTML = `<div class="check-box ${t.done ? 'checked' : ''}" onclick="toggleTodo(${i})"></div><div class="todo-text" contenteditable="true" data-placeholder="Maßnahme…" onblur="todos[${i}].text=this.innerText.trim()">${escHtml(t.text)}</div><div class="todo-person" contenteditable="true" data-placeholder="Zuständig…" onblur="todos[${i}].person=this.innerText.trim()">${escHtml(t.person)}</div><div class="todo-date" contenteditable="true" data-placeholder="TT.MM.JJ" onblur="todos[${i}].date=this.innerText.trim()">${escHtml(t.date)}</div><button class="todo-del" onclick="deleteTodo(${i})" title="Löschen">×</button>`;
+    list.appendChild(div);
+  });
+}
+function toggleTodo(i) { todos[i].done = !todos[i].done; renderTodos(); }
+function addTodo() { todos.push({ text: '', person: '', date: '', done: false }); renderTodos(); const items = document.querySelectorAll('.todo-text'); if (items.length) items[items.length - 1].focus(); }
+function deleteTodo(i) { todos.splice(i, 1); if (todos.length === 0) todos.push({ text: '', person: '', date: '', done: false }); renderTodos(); }
+
+function renderNotes() {
+  const list = document.getElementById('notes-list');
+  list.innerHTML = '';
+  notes.forEach((n, i) => {
+    const div = document.createElement('div');
+    div.className = 'note-row';
+    div.innerHTML = `<span class="note-icon">▸</span><div class="note-text" contenteditable="true" data-placeholder="Strategische Notiz, Cross-Company-Beobachtung, Marktsignal…" onblur="notes[${i}].text=this.innerText.trim()">${escHtml(n.text)}</div><button class="note-del" onclick="deleteNote(${i})" title="Löschen">×</button>`;
+    list.appendChild(div);
+  });
+}
+function addNote() { notes.push({ text: '' }); renderNotes(); const items = document.querySelectorAll('.note-text'); if (items.length) items[items.length - 1].focus(); }
+function deleteNote(i) { notes.splice(i, 1); if (notes.length === 0) notes.push({ text: '' }); renderNotes(); }
+
+function resetDocument() {
+  if (!confirm('Alle Inhalte zurücksetzen? Diese Aktion kann nicht rückgängig gemacht werden.')) return;
+  ['meta-datum','meta-uhrzeit','meta-ort','meta-proto','next-datum','next-uhrzeit','next-ort'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  participants = [
+    { name: 'Cem Satiroglu', status: 'unset' },
+    { name: '', status: 'unset' }, { name: '', status: 'unset' },
+    { name: '', status: 'unset' }, { name: '', status: 'unset' },
+  ];
+  agendaItems = [{ title: '', notes: '' }, { title: '', notes: '' }, { title: '', notes: '' }];
+  beschluesse = [{ text: '', cs: false, lc: false, ccg: false }];
+  todos = [{ text: '', person: '', date: '', done: false }];
+  notes = [{ text: '' }];
+  setAutoDate();
+  renderAll();
+}
+
+function renderAll() { renderParticipants(); renderAgenda(); renderBeschluesse(); renderTodos(); renderNotes(); }
+function setAutoDate() {
+  const today = new Date();
+  const dd = String(today.getDate()).padStart(2,'0');
+  const mm = String(today.getMonth()+1).padStart(2,'0');
+  const yyyy = today.getFullYear();
+  document.getElementById('meta-datum').value = `${dd}.${mm}.${yyyy}`;
+}
+
+renderAll();
+setAutoDate();
+</script>
+
+<!-- v1.0 — 18.05.2026: CCG Holding Board Meeting initial — Brand aus Vault -->
+</body>
+</html>

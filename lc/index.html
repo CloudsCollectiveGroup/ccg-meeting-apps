@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiquidClouds · Meeting-Protokoll</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:            #F5F7FA;
+      --card:          #FFFFFF;
+      --text:          #1A2438;
+      --text-light:    #6B7280;
+      --border:        #E4E8EF;
+      --topbar:        #0F1827;
+      --topbar-accent: #2490ca;
+
+      --lc-color:      #0D0217;
+      --lc-accent:     #313D73;
+      --ccg-color:     #1c3e73;
+
+      --radius: 6px;
+      --shadow: 0 1px 3px rgba(15,24,39,0.06), 0 8px 24px rgba(15,24,39,0.06);
+    }
+
+    body {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      font-weight: 400;
+    }
+
+    /* ── TOPBAR (identisch zum Hub) ── */
+    .topbar {
+      background: var(--topbar);
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--topbar-accent);
+    }
+    .topbar-brand { display: flex; align-items: baseline; gap: 14px; }
+    .topbar-brand .wordmark {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 17px; font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+    }
+    .topbar-brand .group {
+      font-weight: 400; color: rgba(255,255,255,0.55);
+      letter-spacing: 0.18em; font-size: 12px; margin-left: 4px;
+    }
+    .topbar-brand .subtitle {
+      font-size: 11px; color: rgba(255,255,255,0.55);
+      letter-spacing: 0.18em; text-transform: uppercase; font-weight: 400;
+    }
+    .back-link {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px; font-weight: 400; color: rgba(255,255,255,0.7);
+      text-decoration: none; letter-spacing: 0.05em;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 14px; border-radius: 4px; transition: all 0.15s;
+    }
+    .back-link:hover { color: #fff; border-color: rgba(255,255,255,0.5); }
+
+    /* ── HERO ── */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 32px 24px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px; font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 14px; color: var(--text-light);
+      max-width: 580px; margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── CARDS GRID (identisch zum Hub, eine Karte zentriert) ── */
+    .cards {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .card-spacer { }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s, box-shadow 0.18s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(15,24,39,0.08), 0 16px 40px rgba(15,24,39,0.08);
+    }
+
+    .card-stripe {
+      height: 6px;
+      background: linear-gradient(90deg, var(--lc-color) 0%, var(--lc-color) 70%, var(--lc-accent) 70%, var(--lc-accent) 100%);
+    }
+
+    .card-body { padding: 32px 26px 28px; flex: 1; display: flex; flex-direction: column; }
+
+    .card-wordmark {
+      font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+      font-size: 26px; font-weight: 500;
+      color: var(--lc-color);
+      letter-spacing: 0.01em;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .card-wordmark .accent { color: var(--lc-accent); font-style: italic; font-weight: 400; }
+
+    .card-tag {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--text-light);
+      margin-bottom: 18px;
+    }
+
+    .card-desc {
+      font-size: 13px; line-height: 1.6; color: #4A5160;
+      flex: 1; margin-bottom: 26px;
+    }
+
+    .card-cta {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 16px; border-top: 1px solid var(--border);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--lc-color);
+    }
+    .card-cta .arrow { font-size: 16px; transition: transform 0.18s; }
+    .card:hover .arrow { transform: translateX(4px); }
+
+    /* ── FOOTER ── */
+    .footer {
+      max-width: 1100px;
+      margin: 48px auto 0;
+      padding: 24px 32px 40px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 10px; font-weight: 500;
+      color: var(--text-light);
+      letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    .footer .accent { color: var(--ccg-color); font-weight: 600; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 800px) {
+      .cards { grid-template-columns: 1fr; gap: 16px; padding: 24px; }
+      .card-spacer { display: none; }
+      .hero { padding: 40px 24px 16px; }
+      .hero h1 { font-size: 24px; }
+      .topbar { padding: 14px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <span class="wordmark">CloudsCollective<span class="group">GROUP</span></span>
+    <span class="subtitle">Meeting-Protokolle · LiquidClouds</span>
+  </div>
+  <a class="back-link" href="../">← Übersicht</a>
+</div>
+
+<div class="hero">
+  <h1>LiquidClouds</h1>
+  <p>Wählen Sie das Werkzeug, mit dem Sie arbeiten möchten.</p>
+</div>
+
+<div class="cards">
+
+  <div class="card-spacer"></div>
+
+  <a class="card" href="./team-meeting/">
+    <div class="card-stripe"></div>
+    <div class="card-body">
+      <div class="card-wordmark">Liquid<span class="accent">Clouds</span></div>
+      <div class="card-tag">Team_Meeting_Protokoll_LC</div>
+      <div class="card-desc">Hospitality-Team-Meeting-Protokoll mit dynamischer Event-Disposition, qualifiziertem Fachpersonal-Tracking und Service-Hinweisen. PDF-Export am Ende.</div>
+      <div class="card-cta">Eintreten <span class="arrow">→</span></div>
+    </div>
+  </a>
+
+  <div class="card-spacer"></div>
+
+</div>
+
+<div class="footer">
+  <span class="accent">CloudsCollectiveGroup</span> · Internal Tools · Vertraulich
+</div>
+
+</body>
+</html>
